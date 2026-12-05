@@ -82,3 +82,28 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
+const feedbackForm = document.querySelector('#feedback-form');
+if (feedbackForm) {
+  const feedbackText = document.querySelector('#feedback-text');
+  const feedbackKind = document.querySelector('#feedback-kind');
+  try { feedbackText.value = localStorage.getItem('island-feedback-draft') || ''; } catch {}
+  feedbackText.addEventListener('input', () => {
+    try { localStorage.setItem('island-feedback-draft', feedbackText.value); } catch {}
+  });
+  feedbackForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = feedbackText.value.trim();
+    if (text.length < 5 || text.length > 600) {
+      document.querySelector('#feedback-status').textContent = 'Напиши от 5 до 600 символов.';
+      return;
+    }
+    const kind = feedbackKind.value === 'idea' ? 'Идея' : 'Проблема';
+    const url = new URL('https://github.com/mirwaqi/Real.Island/issues/new');
+    url.searchParams.set('title', '[' + kind + '] ' + text.split('\n')[0].slice(0, 60));
+    url.searchParams.set('body', '## ' + kind + '\n\n' + text + '\n\nВерсия: ' + feedbackForm.dataset.version + '\nОтправлено через сайт Real.Island.');
+    const link = document.createElement('a');
+    link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.click();
+    document.querySelector('#feedback-status').textContent = 'Подтверди создание обращения в GitHub. Черновик сохранён здесь; само открытие формы ещё не отправляет сообщение.';
+  });
+}

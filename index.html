@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#111313">
 <meta name="description" content="Островок Real.Island для Windows и готовое приложение Real Island для Mac с Apple Silicon.">
 <title>Real.Island — островок для Windows и MacBook</title>
-<link rel="stylesheet" href="./style.css?v=apple-011">
+<link rel="stylesheet" href="./style.css?v=2411-feedback">
 <link rel="stylesheet" href="./demo-ui.css?v=1">
-<script src="./demo.js?v=island-demo" defer></script>
+<script src="./demo.js?v=2411-feedback" defer></script>
 </head>
 <body>
 <header class="nav wrap">
   <a class="brand" href="./"><span aria-hidden="true"></span>Real.Island</a>
-  <nav aria-label="Навигация"><a href="#demo">Демо Windows</a><a href="#mac">MacBook</a><a href="#updates">Обновление</a><a href="#install">Установка</a></nav>
+  <nav aria-label="Навигация"><a href="#demo">Демо Windows</a><a href="#mac">MacBook</a><a href="#updates">Обновление</a><a href="#install">Установка</a><a href="#feedback">Идеи и ошибки</a></nav>
   <a class="nav-download" href="./Real.Island.exe?v=2.4.11" download="Real.Island.exe">Скачать <span aria-hidden="true">↘</span></a>
 </header>
 <main>
@@ -71,18 +71,19 @@
     <p><a href="./windows-240-editor.png">Посмотреть редактор снимков экрана</a></p>
   </div>
   <figure class="mac-release-preview">
-    <img src="./windows-2410-companions.png" width="556" height="375" loading="lazy" alt="Раздел персонажей Бепа и Кепа в Windows-приложении Real.Island">
+    <img src="./windows-2411-companions.png" width="556" height="375" loading="lazy" alt="Раздел персонажей Бепа и Кепа в Windows-приложении Real.Island">
     <figcaption class="caption">Снимок Windows-приложения с примером цветовой темы.</figcaption>
   </figure>
 </section>
+<section class="mac-release wrap" aria-label="Слова песни в Windows"><div class="mac-release-copy"><h2>Слова песни на островке</h2><p>Во время музыки первым открывается текст из LRCLIB, если песня есть в базе. Кнопки плеера и настроек остаются ниже.</p></div><figure class="mac-release-preview"><img src="./windows-2411-lyrics.png" width="474" height="400" loading="lazy" alt="Экран слов песни в настоящем Windows-приложении"><figcaption class="caption">Настоящий интерфейс приложения: тестовые строки и пример цветовой темы.</figcaption></figure></section>
 <section class="install wrap" id="studio">
   <h2>Real.Island Studio</h2>
   <p>Открой исходный код Windows-версии, собери и проверь изменения, затем опубликуй новый выпуск через GitHub. Сайт обновится автоматически. Компьютеры с включёнными автообновлениями получат выпуск после проверки новой версии.</p>
   <p><a class="secondary" href="https://github.com/mirwaqi/Real.Island/releases/latest/download/Real.Island.Studio.exe">Скачать Studio для Windows</a></p>
   <p class="caption">Для публикации нужен доступ владельца к репозиторию mirwaqi/Real.Island через Git Credential Manager. Studio работает с папкой исходного проекта; для проверок серверного кода нужен Node.js 24 или новее.</p>
-  <p>Во вкладке «Онлайн и обращения» предусмотрены добровольный анонимный счётчик активных сеансов и приём идей и ошибок. Облачный сервер пока не подключён: готов пакет для Cloudflare Workers + D1 с инструкцией. В базе статистики нет имён, IP и геолокации. Участие выключено по умолчанию.</p>
+  <p>Во вкладке «Онлайн и обращения» можно прочитать публичные обращения с сайта кнопкой «Обращения с сайта», без отдельного сервера. Для добровольного счётчика активных сеансов и частного приёма отзывов подготовлен отдельный сервер. Облачный сервер пока не подключён: готов пакет для Cloudflare Workers + D1 с инструкцией. В базе статистики нет имён, IP и геолокации. Участие выключено по умолчанию.</p>
   <p><a class="secondary" href="./Real.Island-Community-Server.zip" download>Сервер и инструкция подключения</a></p>
-  <figure><img src="./studio-community-2410.png" width="1000" height="700" loading="lazy" style="width:100%;height:auto;border-radius:16px" alt="Новая вкладка Studio: онлайн и обращения, сервер ещё не подключён"><figcaption class="caption">Настоящий интерфейс Studio до подключения сервера.</figcaption></figure>
+  <figure><img src="./studio-community-2411.png" width="1000" height="700" loading="lazy" style="width:100%;height:auto;border-radius:16px" alt="Новая вкладка Studio: онлайн и обращения, сервер ещё не подключён"><figcaption class="caption">Настоящий интерфейс Studio до подключения сервера.</figcaption></figure>
 </section>
 <section class="mac-release wrap" id="mac" aria-labelledby="mac-title">
   <div class="mac-release-copy">
@@ -101,9 +102,12 @@
 <section class="install wrap" id="updates">
   <h2>Новое в Windows 2.4.11</h2>
   <ol>
+    <li><strong>Слова песни первым экраном</strong><p>Во время музыки нажатие на островок открывает слова из LRCLIB, если трек есть в базе. Управление плеером и настройки находятся ниже.</p></li>
+    <li><strong>Музыкальные Бепа и Кепа</strong><p>Состояния в наушниках, общий масштаб всех выражений и небольшие прыжки, которые усиливаются от баса.</p></li>
+    <li><strong>Напоминание о громкости</strong><p>Учитываются и системная громкость выше 60%, и уровень самой музыки. Три голосовых повтора в серии, до трёх серий через пять минут. Автоуменьшение громкости выключено по умолчанию. Проценты Windows не измеряют нагрузку на слух.</p></li>
     <li><strong>Редактор по Print Screen</strong><p>На «Главной» можно включить открытие редактора Real.Island по Print Screen. Повторное нажатие возвращает уже открытый редактор.</p></li>
     <li><strong>Плавные переключатели</strong><p>Скруглённые переключатели двигаются с анимацией и используют цвет значков из твоей темы.</p></li>
-    <li><strong>Помощь и идеи</strong><p>Новый раздел с формой обращения и локальным черновиком. Отправка станет доступна после подключения сервера владельцем. До этого программа не сообщает об успешной отправке.</p></li>
+    <li><strong>Обратная связь на сайте</strong><p>Форма идей и ошибок находится внизу этой страницы. Она открывает заполненное обращение в GitHub для подтверждения отправки. В Studio есть кнопка «Обращения с сайта».</p></li>
     <li><strong>Спокойные переходы</strong><p>Часы сохраняют положение при быстрых открытиях и закрытиях. Батарея появляется, когда для неё достаточно места, и не перекрывает время.</p></li>
     <li><strong>Выбор по картинке</strong><p>В разделе персонажей — три кнопки: «Выключен», «Бепа» и «Кепа». Эмоции включаются от событий автоматически.</p></li>
     <li><strong>Свои цвета</strong><p>Меняй цвет значков отдельно от кнопок. «Одинаковый цвет для всех» применяет один оттенок ко всем элементам. В каждом выборе есть «Сделать такой же цвет, как…».</p></li>
@@ -135,7 +139,22 @@
     <li><strong>Настрой под себя</strong><p>Открой островок и выбери цвет, прозрачность и скорость анимации. Удалить приложение можно в параметрах Windows.</p></li>
   </ol>
 </section>
+<section class="feedback wrap" id="feedback" aria-labelledby="feedback-title">
+  <p class="platform">Обратная связь</p>
+  <h2 id="feedback-title">Идеи и ошибки</h2>
+  <p>Расскажи, чего не хватает островку или что работает неправильно.</p>
+  <form id="feedback-form" data-version="2.4.11">
+    <label for="feedback-kind">Тип обращения</label>
+    <select id="feedback-kind"><option value="problem">Сообщить о проблеме</option><option value="idea">Предложить идею</option></select>
+    <label for="feedback-text">Краткое описание · до 600 символов</label>
+    <textarea id="feedback-text" rows="6" minlength="5" maxlength="600" required placeholder="Что произошло, как повторить или что предлагаешь добавить…"></textarea>
+    <p class="caption">Откроется заполненная форма GitHub. Для отправки войди в аккаунт и подтверди создание обращения. Текст будет публичным: не указывай пароли, номера телефонов и другие личные данные. Подробности можно дописать в GitHub.</p>
+    <button class="feedback-submit" type="submit">Открыть обращение в GitHub <span aria-hidden="true">↗</span></button>
+    <p id="feedback-status" class="caption" aria-live="polite"></p>
+  </form>
+</section>
 </main>
 <footer class="wrap foot"><span class="brand"><span aria-hidden="true"></span>Real.Island</span><span>Windows 10 / 11 · macOS</span></footer>
 </body>
 </html>
+
