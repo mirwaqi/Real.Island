@@ -46,7 +46,8 @@ jobs:
                   raise SystemExit("Release digest mismatch for " + name)
               Path(name).write_bytes(data)
               if name == "Real.Island.exe":
-                  manifest = {"Version": tag[1:], "Url": asset["browser_download_url"], "Sha256": digest}
+                  manifest = {"Version": tag[1:], "Url": asset["browser_download_url"], "Sha256": digest,
+                              "Notes": release.get("body", "")}
           current = json.loads(Path("update.json").read_text()) if Path("update.json").exists() else None
           if current and tuple(map(int, current["Version"].split("."))) > tuple(map(int, tag[1:].split("."))):
               raise SystemExit("Refusing to publish an older version over a newer release")
