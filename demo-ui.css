@@ -79,3 +79,10 @@
 .weather { margin: 7px 0 0; color: #d2c7e6; font-size: 12px; }
 @media (max-width: 690px) { .desk { min-height: 285px; padding-top: 16px; } }
 @media (prefers-reduced-motion: reduce) { .island, .island-body { transition: none; } }
+
+/* Settings navigation matches the desktop top toolbar. */
+.settings-panel { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.settings-rail { grid-row: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #f026272e; border-color: #4b4d5838; border-radius: 17px; }
+.settings-main { grid-row: 2; background: #ee202126; border-color: #4a4b5640; border-radius: 18px; padding: 14px; }
+.settings-rail button { border-radius: 12px; min-height: 34px; }
+.settings-main input[type=range] { height: 24px; }
