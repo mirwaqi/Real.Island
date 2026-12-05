@@ -1,0 +1,75 @@
+name: Publish Windows release to site
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Windows release tag
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publish-windows-site
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and verify Windows assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, urllib.request
+          from pathlib import Path
+          tag = os.environ["RELEASE_TAG"]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              raise SystemExit("Expected a stable Windows version tag")
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/releases/tags/{tag}",
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "User-Agent": "Real-Island-release"})
+          release = json.load(urllib.request.urlopen(request, timeout=30))
+          assets = {asset["name"]: asset for asset in release["assets"]}
+          for name in ("Real.Island.exe", "Real.Island-Source.zip"):
+              asset = assets[name]
+              data = urllib.request.urlopen(asset["browser_download_url"], timeout=60).read()
+              digest = hashlib.sha256(data).hexdigest()
+              if asset.get("digest") != "sha256:" + digest:
+                  raise SystemExit("Release digest mismatch for " + name)
+              Path(name).write_bytes(data)
+              if name == "Real.Island.exe":
+                  manifest = {"Version": tag[1:], "Url": asset["browser_download_url"], "Sha256": digest}
+          current = json.loads(Path("update.json").read_text()) if Path("update.json").exists() else None
+          if current and tuple(map(int, current["Version"].split("."))) > tuple(map(int, tag[1:].split("."))):
+              raise SystemExit("Refusing to publish an older version over a newer release")
+          Path("update.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          page = Path("index.html")
+          page.write_text(re.sub(r"(?<![\d.])2\.\d+\.\d+(?![\d.])", tag[1:], page.read_text()))
+          PY
+      - name: Save updated download and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Real.Island.exe Real.Island-Source.zip update.json index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Windows download from published release"
+            git pull --rebase origin main
+            git push origin main
+          fi
+      - name: Deploy updated site from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail-with-body --retry 2 -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/deploy-site.yml/dispatches" \
+            -d '{"ref":"main"}'
